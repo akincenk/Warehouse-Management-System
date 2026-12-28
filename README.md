@@ -66,7 +66,7 @@ docker run --rm -it -e JWT_SECRET -v warehouse-data:/data warehouse-api python c
 docker run --rm -p 8000:8000 -e JWT_SECRET -v warehouse-data:/data warehouse-api
 ```
 
-The image runs as a non-root user and keeps the SQLite file in the `/data` volume.
+The image runs as a non-root user and keeps the SQLite file in the `/data` volume. A `HEALTHCHECK` requests `/` every 30 seconds, so `docker ps` shows whether the API is answering.
 
 Interactive API docs: http://127.0.0.1:8000/docs (use the **Authorize** button with your username/password).
 
